@@ -46,15 +46,15 @@ var deploymentData = {
 		version: "1.0.0",
 		contract: "WETH9",
 		operator: "0x3eA0949424eBB2A3d311a943e53773CB05C4BE3e",
-		fromBlock: 10108203
+		fromBlock: 3436200
 	},
 	factory: {
 		proxyAddress: "0x4Bd8235E1DCf4561516d230F56E1CCD43f98cA63",
 		implAddress: "0x4Bd8235E1DCf4561516d230F56E1CCD43f98cA63",
 		version: "1.0.0",
 		contract: "UniswapV2Factory",
-		operator: "0x3eA0949424eBB2A3d311a943e53773CB05C4BE3e",
-		fromBlock: 10108204
+		operator: "0xE421868e3989A1A82adB38341403Fc6a74cF3a92",
+		fromBlock: 3436200
 	},
 	router: {
 		proxyAddress: "0x138098510A5A8fB65F5404b0207922cCD57eB4be",
@@ -62,7 +62,7 @@ var deploymentData = {
 		version: "1.0.0",
 		contract: "UniswapV2Router02",
 		operator: "0x3eA0949424eBB2A3d311a943e53773CB05C4BE3e",
-		fromBlock: 10108205
+		fromBlock: 3436200
 	}
 }
 };

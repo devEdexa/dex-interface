@@ -39,7 +39,7 @@ export class MockV1Pair extends Pair {
 function useMockV1Pair(inputCurrency?: Currency): MockV1Pair | undefined {
   let isWETH;
   const token = inputCurrency instanceof Token ? inputCurrency : undefined
-  console.log('token in useMockV1Pair:', token)
+  // console.log('token in useMockV1Pair:', token)
   try{
     isWETH = Boolean(token && token.equals(WETH[token.chainId]))
   }catch(e){

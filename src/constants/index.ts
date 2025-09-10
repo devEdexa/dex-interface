@@ -5,7 +5,7 @@ import { DeploymentInfo } from '@im33357/uniswap-v2-sdk'
 import { fortmatic, injected, portis, walletconnect, walletlink } from '../connectors'
 
 export const ROUTER_ADDRESS = DeploymentInfo[1995].router.proxyAddress;
-console.log("router address", ROUTER_ADDRESS)
+
 
 // a list of tokens by chain
 type ChainTokenList = {
@@ -31,14 +31,14 @@ const WETH_ONLY: ChainTokenList = {
   [ChainId.KOVAN]: [WETH[ChainId.KOVAN]],
   [ChainId.edexa]: [new Token(1995, '0x2D6Fe7e4B2491bBAad0E387c07666E45Fd8E61AE', 18, 'WETH', 'Wrapped Ether')]
 }
-console.log("WETH_ONLY", WETH_ONLY)
+// console.log("WETH_ONLY", WETH_ONLY)
 // used to construct intermediary pairs for trading
 export const BASES_TO_CHECK_TRADES_AGAINST: ChainTokenList = {
   ...WETH_ONLY,
   [ChainId.MAINNET]: [...WETH_ONLY[ChainId.MAINNET], DAI, USDC, USDT, COMP, MKR],
   [ChainId.edexa]: [...WETH_ONLY[ChainId.edexa], TOKEN1, TOKEN2],
 }
-console.log("BASES_TO_CHECK_TRADES_AGAINST", BASES_TO_CHECK_TRADES_AGAINST)
+// console.log("BASES_TO_CHECK_TRADES_AGAINST", BASES_TO_CHECK_TRADES_AGAINST)
 /**
  * Some tokens can only be swapped via certain pairs, so we override the list of bases that are considered for these
  * tokens.

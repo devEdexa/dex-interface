@@ -2280,7 +2280,7 @@ __metadata:
 
 "@im33357/uniswap-v2-sdk@file:./custom_sdk/uniswap-v2-sdk::locator=uniswap-v2-interface%40workspace%3A.":
   version: 3.0.7
-  resolution: "@im33357/uniswap-v2-sdk@file:./custom_sdk/uniswap-v2-sdk#./custom_sdk/uniswap-v2-sdk::hash=66cfda&locator=uniswap-v2-interface%40workspace%3A."
+  resolution: "@im33357/uniswap-v2-sdk@file:./custom_sdk/uniswap-v2-sdk#./custom_sdk/uniswap-v2-sdk::hash=81b0e0&locator=uniswap-v2-interface%40workspace%3A."
   dependencies:
     "@uniswap/v2-core": "npm:^1.0.0"
     big.js: "npm:^5.2.2"
@@ -2295,7 +2295,7 @@ __metadata:
     "@ethersproject/networks": ^5.0.0-beta
     "@ethersproject/providers": ^5.0.0-beta
     "@ethersproject/solidity": ^5.0.0-beta
-  checksum: 10c0/c5cfd4fb222fa35065a8d4f3ee41f07ab3fc9fd5a5c6ef1109c943ce099c68522b5db517b353a7895ed55d562ea6973b7f67934823badf1f36648632d91ed5e4
+  checksum: 10c0/b651ffe1c36375a0703f5cccb436a5e93e178836f626f9e84231fa540e7afb2c6a06cd1cbc2c30a34ff50e1fae4cd4759a96887963254ed90c2c6d7ce865ce09
   languageName: node
   linkType: hard
 

@@ -64,7 +64,33 @@ var deploymentData = {
 		operator: "0x3eA0949424eBB2A3d311a943e53773CB05C4BE3e",
 		fromBlock: 3436200
 	}
-}
+},
+"17000": {
+  weth: {
+    proxyAddress: "0x5aA8e8f458207C016368B991a17C7a5A374F0b55",
+    implAddress: "0x5aA8e8f458207C016368B991a17C7a5A374F0b55",
+    version: "1.0.0",
+    contract: "WETH9",
+    operator: "0xE421868e3989A1A82adB38341403Fc6a74cF3a92",
+    fromBlock: 4491190
+  },
+  factory: {
+    proxyAddress: "0x1B2103d4888fB1A932f46be857bd54083aa39e8D",
+    implAddress: "0x1B2103d4888fB1A932f46be857bd54083aa39e8D",
+    version: "1.0.0",
+    contract: "UniswapV2Factory",
+    operator: "0xE421868e3989A1A82adB38341403Fc6a74cF3a92",
+    fromBlock: 4491190
+  },
+  router: {
+    proxyAddress: "0xaCc7F66BB2d22c7fb122F547F21617C48f897349",
+    implAddress: "0xaCc7F66BB2d22c7fb122F547F21617C48f897349",
+    version: "1.0.0",
+    contract: "UniswapV2Router02",
+    operator: "0xE421868e3989A1A82adB38341403Fc6a74cF3a92",
+    fromBlock: 4491190
+  }
+  }
 };
 
 var DeploymentInfo = deploymentData;
@@ -79,6 +105,7 @@ var ChainId;
   ChainId[ChainId["G\xD6RLI"] = 5] = "G\xD6RLI";
   ChainId[ChainId["KOVAN"] = 42] = "KOVAN";
   ChainId[ChainId["edexa"] = 1995] = "edexa";
+  ChainId[ChainId["HOLESKY"] = 17000] = "HOLESKY";  
 })(ChainId || (ChainId = {}));
 
 var TradeType;
@@ -96,8 +123,8 @@ var Rounding;
   Rounding[Rounding["ROUND_UP"] = 2] = "ROUND_UP";
 })(Rounding || (Rounding = {}));
 
-var FACTORY_ADDRESS = DeploymentInfo[ChainId.RINKEBY].factory.proxyAddress;
-var INIT_CODE_HASH = '0x2bbf561059bfad76dd3e7f5e7e45d68e76db16d20d00dc76889202628a6417d9';
+var FACTORY_ADDRESS = DeploymentInfo[17000].factory.proxyAddress;
+var INIT_CODE_HASH = '0x0cfd4602c6613ed6a75fdcc2391a096f19cd1af3a15f3281dcf2b811a9c18a3d';
 var MINIMUM_LIQUIDITY = /*#__PURE__*/JSBI.BigInt(1000); // exports for internal consumption
 
 var ZERO = /*#__PURE__*/JSBI.BigInt(0);
@@ -496,7 +523,7 @@ function currencyEquals(currencyA, currencyB) {
     return currencyA === currencyB;
   }
 }
-var WETH = (_WETH = {}, _WETH[ChainId.MAINNET] = /*#__PURE__*/new Token(ChainId.MAINNET, '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.ROPSTEN] = /*#__PURE__*/new Token(ChainId.ROPSTEN, '0xc778417E063141139Fce010982780140Aa0cD5Ab', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.RINKEBY] = /*#__PURE__*/new Token(ChainId.RINKEBY, DeploymentInfo[ChainId.RINKEBY].weth.proxyAddress, 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.GÖRLI] = /*#__PURE__*/new Token(ChainId.GÖRLI, '0xB4FBF271143F4FBf7B91A5ded31805e42b2208d6', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.KOVAN] = /*#__PURE__*/new Token(ChainId.KOVAN, '0xd0A1E359811322d97991E03f863a0C30C2cF029C', 18, 'WETH', 'Wrapped Ether'), _WETH);
+var WETH = (_WETH = {}, _WETH[ChainId.MAINNET] = /*#__PURE__*/new Token(ChainId.MAINNET, '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.ROPSTEN] = /*#__PURE__*/new Token(ChainId.ROPSTEN, '0xc778417E063141139Fce010982780140Aa0cD5Ab', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.RINKEBY] = /*#__PURE__*/new Token(ChainId.RINKEBY, DeploymentInfo[ChainId.RINKEBY].weth.proxyAddress, 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.GÖRLI] = /*#__PURE__*/new Token(ChainId.GÖRLI, '0xB4FBF271143F4FBf7B91A5ded31805e42b2208d6', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.KOVAN] = /*#__PURE__*/new Token(ChainId.KOVAN, '0xd0A1E359811322d97991E03f863a0C30C2cF029C', 18, 'WETH', 'Wrapped Ether'), _WETH[ChainId.HOLESKY] = /*#__PURE__*/new Token(ChainId.HOLESKY, DeploymentInfo[ChainId.HOLESKY].weth.proxyAddress, 18, 'WETH', 'Wrapped Ether'), _WETH);
 
 var _toSignificantRoundin, _toFixedRounding;
 var Decimal = /*#__PURE__*/toFormat(_Decimal);

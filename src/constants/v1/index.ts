@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Interface } from '@ethersproject/abi'
 import { ChainId } from '@im33357/uniswap-v2-sdk'
 import V1_EXCHANGE_ABI from './v1_exchange.json'
@@ -10,6 +11,7 @@ const V1_FACTORY_ADDRESSES: { [chainId in ChainId]: string } = {
   [ChainId.GÖRLI]: '0x6Ce570d02D73d4c384b46135E87f8C592A8c86dA',
   [ChainId.KOVAN]: '0x4Bd8235E1DCf4561516d230F56E1CCD43f98cA63',
   [ChainId.edexa]: '0x4Bd8235E1DCf4561516d230F56E1CCD43f98cA63'
+  // No V1 factory on Holesky - using V2 only
 }
 
 const V1_FACTORY_INTERFACE = new Interface(V1_FACTORY_ABI)

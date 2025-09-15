@@ -90,9 +90,9 @@ export function tryParseAmount(value?: string, currency?: Currency): CurrencyAmo
 }
 
 const BAD_RECIPIENT_ADDRESSES: string[] = [
-  DeploymentInfo[1995].factory.proxyAddress, // v2 factory
+  DeploymentInfo[17000].factory.proxyAddress, // v2 factory
   '0xf164fC0Ec4E93095b804a4795bBe1e041497b92a', // v2 router 01
-  DeploymentInfo[1995].router.proxyAddress // v2 router 02
+  DeploymentInfo[17000].router.proxyAddress // v2 router 02
 ]
 
 /**

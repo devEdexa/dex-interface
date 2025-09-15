@@ -1,7 +1,7 @@
 import { Currency, currencyEquals, ETHER, WETH } from '@im33357/uniswap-v2-sdk'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { tryParseAmount } from '../state/swap/hooks'
-import { useTransactionAdder } from '../state/transactions/hooks'
+import { useTransactionAdder, useIsTransactionPending } from '../state/transactions/hooks'
 import { useCurrencyBalance } from '../state/wallet/hooks'
 import { useActiveWeb3React } from './index'
 import { useWETHContract } from './useContract'
@@ -23,13 +23,16 @@ export default function useWrapCallback(
   inputCurrency: Currency | undefined,
   outputCurrency: Currency | undefined,
   typedValue: string | undefined
-): { wrapType: WrapType; execute?: undefined | (() => Promise<void>); inputError?: string } {
+): { wrapType: WrapType; execute?: undefined | (() => Promise<void>); inputError?: string; isPending?: boolean } {
   const { chainId, account } = useActiveWeb3React()
   const wethContract = useWETHContract()
   const balance = useCurrencyBalance(account ?? undefined, inputCurrency)
   // we can always parse the amount typed as the input currency, since wrapping is 1:1
   const inputAmount = useMemo(() => tryParseAmount(typedValue, inputCurrency), [inputCurrency, typedValue])
   const addTransaction = useTransactionAdder()
+  const [lastHash, setLastHash] = useState<string | undefined>()
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const txIsPending = useIsTransactionPending(lastHash)
 
   return useMemo(() => {
     if (!wethContract || !chainId || !inputCurrency || !outputCurrency) return NOT_APPLICABLE
@@ -43,14 +46,19 @@ export default function useWrapCallback(
           sufficientBalance && inputAmount
             ? async () => {
                 try {
-                  const txReceipt = await wethContract.deposit({ value: `0x${inputAmount.raw.toString(16)}` })
-                  addTransaction(txReceipt, { summary: `Wrap ${inputAmount.toSignificant(6)} ETH to WETH` })
+                  setIsSubmitting(true)
+                  const txResponse = await wethContract.deposit({ value: `0x${inputAmount.raw.toString(16)}` })
+                  addTransaction(txResponse, { summary: `Wrap ${inputAmount.toSignificant(6)} ETH to WETH` })
+                  setLastHash(txResponse.hash)
                 } catch (error) {
                   console.error('Could not deposit', error)
+                } finally {
+                  setIsSubmitting(false)
                 }
               }
             : undefined,
-        inputError: sufficientBalance ? undefined : 'Insufficient ETH balance'
+        inputError: sufficientBalance ? undefined : 'Insufficient ETH balance',
+        isPending: isSubmitting || txIsPending
       }
     } else if (currencyEquals(WETH[chainId], inputCurrency) && outputCurrency === ETHER) {
       return {
@@ -59,17 +67,22 @@ export default function useWrapCallback(
           sufficientBalance && inputAmount
             ? async () => {
                 try {
-                  const txReceipt = await wethContract.withdraw(`0x${inputAmount.raw.toString(16)}`)
-                  addTransaction(txReceipt, { summary: `Unwrap ${inputAmount.toSignificant(6)} WETH to ETH` })
+                  setIsSubmitting(true)
+                  const txResponse = await wethContract.withdraw(`0x${inputAmount.raw.toString(16)}`)
+                  addTransaction(txResponse, { summary: `Unwrap ${inputAmount.toSignificant(6)} WETH to ETH` })
+                  setLastHash(txResponse.hash)
                 } catch (error) {
                   console.error('Could not withdraw', error)
+                } finally {
+                  setIsSubmitting(false)
                 }
               }
             : undefined,
-        inputError: sufficientBalance ? undefined : 'Insufficient WETH balance'
+        inputError: sufficientBalance ? undefined : 'Insufficient WETH balance',
+        isPending: isSubmitting || txIsPending
       }
     } else {
       return NOT_APPLICABLE
     }
-  }, [wethContract, chainId, inputCurrency, outputCurrency, inputAmount, balance, addTransaction])
+  }, [wethContract, chainId, inputCurrency, outputCurrency, inputAmount, balance, addTransaction, isSubmitting, txIsPending])
 }

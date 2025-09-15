@@ -6,7 +6,8 @@ export declare enum ChainId {
     RINKEBY = 4,
     GÖRLI = 5,
     KOVAN = 42,
-    edexa = 1995
+    edexa = 1995,
+    HOLESKY= 17000
 }
 export declare enum TradeType {
     EXACT_INPUT = 0,
@@ -18,7 +19,7 @@ export declare enum Rounding {
     ROUND_UP = 2
 }
 export declare const FACTORY_ADDRESS: string;
-export declare const INIT_CODE_HASH = "0x3dc5c6ba64a80606509b7ca2f1117a0229f433d4f015df7a76520152cbaae0d3";
+export declare const INIT_CODE_HASH = "0x0cfd4602c6613ed6a75fdcc2391a096f19cd1af3a15f3281dcf2b811a9c18a3d";
 export declare const MINIMUM_LIQUIDITY: JSBI;
 export declare const ZERO: JSBI;
 export declare const ONE: JSBI;

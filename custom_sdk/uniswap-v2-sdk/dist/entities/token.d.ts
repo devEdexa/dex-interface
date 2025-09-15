@@ -31,4 +31,5 @@ export declare const WETH: {
     5: Token;
     42: Token;
     1995: Token;
+    17000 : Token
 };

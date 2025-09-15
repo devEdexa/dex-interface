@@ -132,7 +132,8 @@ const NETWORK_LABELS: { [chainId in ChainId]: string | null } = {
   [ChainId.ROPSTEN]: 'Ropsten',
   [ChainId.GÖRLI]: 'Görli',
   [ChainId.KOVAN]: 'Kovan',
-  [ChainId.edexa]: 'edexa'
+  [ChainId.edexa]: 'edexa',
+  [ChainId.HOLESKY]: 'holesky'
 }
 
 export default function Header() {

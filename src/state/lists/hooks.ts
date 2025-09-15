@@ -36,7 +36,8 @@ const EMPTY_LIST: TokenAddressMap = {
   [ChainId.ROPSTEN]: {},
   [ChainId.GÖRLI]: {},
   [ChainId.MAINNET]: {},
-  [ChainId.edexa]: {}
+  [ChainId.edexa]: {},
+  [ChainId.HOLESKY]: {}
 }
 
 const listCache: WeakMap<TokenList, TokenAddressMap> | null =

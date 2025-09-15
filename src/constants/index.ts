@@ -4,8 +4,9 @@ import { DeploymentInfo } from '@im33357/uniswap-v2-sdk'
 
 import { fortmatic, injected, portis, walletconnect, walletlink } from '../connectors'
 
-export const ROUTER_ADDRESS = DeploymentInfo[1995].router.proxyAddress;
-
+export const ROUTER_ADDRESS = DeploymentInfo[17000].router.proxyAddress;
+console.log("ROUTER_ADDRESS", ROUTER_ADDRESS)
+console.log("WETH[ChainId.HOLESKY]", WETH[ChainId.HOLESKY].address)
 
 // a list of tokens by chain
 type ChainTokenList = {
@@ -14,6 +15,11 @@ type ChainTokenList = {
 // Define your new tokens on edexa chain
 export const TOKEN1 = new Token(ChainId.edexa, '0x26cE280f6a6D719D611e3B5D6Ac2335708e5B7E8', 18, 'TKN1', 'Token One')
 export const TOKEN2 = new Token(ChainId.edexa, '0x50653d88dEAFDCDD492f8d3a3a1622FB91F97dfE', 18, 'TKN2', 'Token Two')
+
+export const TOKEN3 = new Token(ChainId.HOLESKY, '0x57513d315346f08F19f5d51FB8298c2F45eFfA61', 18, 'hole', 'hole')
+export const TOKEN4 = new Token(ChainId.HOLESKY, '0xB5440D74A314f8b94AA6E5497AB0CF955EDaB888', 18, 'sky', 'sky')
+export const TOKEN5 = new Token(ChainId.HOLESKY, '0xD27cb66819B6c4A9E9d333EBA33c4dcb64D0256E', 18, 'babu', 'babu')
+export const TOKEN6 = new Token(ChainId.HOLESKY, '0xe6e3784f4c5536a82DF3B51649eA08913EdCE855', 18, 'raju', 'Raju')
 
 
 export const DAI = new Token(ChainId.MAINNET, '0x6B175474E89094C44Da98b954EedeAC495271d0F', 18, 'DAI', 'Dai Stablecoin')
@@ -29,7 +35,8 @@ const WETH_ONLY: ChainTokenList = {
   [ChainId.RINKEBY]: [WETH[ChainId.RINKEBY]],
   [ChainId.GÖRLI]: [WETH[ChainId.GÖRLI]],
   [ChainId.KOVAN]: [WETH[ChainId.KOVAN]],
-  [ChainId.edexa]: [new Token(1995, '0x2D6Fe7e4B2491bBAad0E387c07666E45Fd8E61AE', 18, 'WETH', 'Wrapped Ether')]
+  [ChainId.edexa]: [new Token(1995, '0x26cE280f6a6D719D611e3B5D6Ac2335708e5B7E8', 18, 'WETH', 'Wrapped Ether')],
+  [ChainId.HOLESKY]: [new Token(17000, WETH[ChainId.HOLESKY].address, 18, 'WETH', 'Wrapped Ether')]
 }
 // console.log("WETH_ONLY", WETH_ONLY)
 // used to construct intermediary pairs for trading
@@ -37,6 +44,7 @@ export const BASES_TO_CHECK_TRADES_AGAINST: ChainTokenList = {
   ...WETH_ONLY,
   [ChainId.MAINNET]: [...WETH_ONLY[ChainId.MAINNET], DAI, USDC, USDT, COMP, MKR],
   [ChainId.edexa]: [...WETH_ONLY[ChainId.edexa], TOKEN1, TOKEN2],
+  [ChainId.HOLESKY]: [...WETH_ONLY[ChainId.HOLESKY], TOKEN3, TOKEN4, TOKEN5, TOKEN6]
 }
 // console.log("BASES_TO_CHECK_TRADES_AGAINST", BASES_TO_CHECK_TRADES_AGAINST)
 /**
@@ -54,12 +62,15 @@ export const SUGGESTED_BASES: ChainTokenList = {
   ...WETH_ONLY,
   [ChainId.MAINNET]: [...WETH_ONLY[ChainId.MAINNET], DAI, USDC, USDT],
   [ChainId.edexa]: [...WETH_ONLY[ChainId.edexa], TOKEN1, TOKEN2],
+  [ChainId.HOLESKY]: [...WETH_ONLY[ChainId.HOLESKY], TOKEN3, TOKEN4, TOKEN5, TOKEN6]
 }
 
 // used to construct the list of all pairs we consider by default in the frontend
 export const BASES_TO_TRACK_LIQUIDITY_FOR: ChainTokenList = {
   ...WETH_ONLY,
-  [ChainId.MAINNET]: [...WETH_ONLY[ChainId.MAINNET], DAI, USDC, USDT]
+  [ChainId.MAINNET]: [...WETH_ONLY[ChainId.MAINNET], DAI, USDC, USDT],
+  [ChainId.edexa]: [...WETH_ONLY[ChainId.edexa], TOKEN1, TOKEN2],
+  [ChainId.HOLESKY]: [...WETH_ONLY[ChainId.HOLESKY], TOKEN3, TOKEN4, TOKEN5, TOKEN6]
 }
 
 export const PINNED_PAIRS: { readonly [chainId in ChainId]?: [Token, Token][] } = {

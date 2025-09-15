@@ -1,7 +1,6 @@
 // @ts-nocheck
-
 import { BigNumber } from '@ethersproject/bignumber'
-import { TransactionResponse } from '@ethersproject/providers'
+// import { TransactionResponse } from '@ethersproject/providers'
 import { Currency, currencyEquals, ETHER, TokenAmount, WETH } from '@im33357/uniswap-v2-sdk'
 import React, { useCallback, useContext, useState } from 'react'
 import { Plus } from 'react-feather'
@@ -31,7 +30,7 @@ import { useDerivedMintInfo, useMintActionHandlers, useMintState } from '../../s
 import { useTransactionAdder } from '../../state/transactions/hooks'
 import { useIsExpertMode, useUserDeadline, useUserSlippageTolerance } from '../../state/user/hooks'
 import { TYPE } from '../../theme'
-import { calculateGasMargin, calculateSlippageAmount, getRouterContract } from '../../utils'
+import {  calculateSlippageAmount, getRouterContract } from '../../utils'
 import { maxAmountSpend } from '../../utils/maxAmountSpend'
 import { wrappedCurrency } from '../../utils/wrappedCurrency'
 import AppBody from '../AppBody'
@@ -39,8 +38,6 @@ import { Dots, Wrapper } from '../Pool/styleds'
 import { ConfirmAddModalBottom } from './ConfirmAddModalBottom'
 import { currencyId } from '../../utils/currencyId'
 import { PoolPriceBar } from './PoolPriceBar'
-
-
 
 export default function AddLiquidity({
   match: {
@@ -126,56 +123,37 @@ export default function AddLiquidity({
   const addTransaction = useTransactionAdder()
 
   async function onAdd() {
-    console.log('onAdd triggered')
+    const manualGasLimit = 10000000;
+    if (!chainId || !library || !account) return;
+    const router = getRouterContract(chainId, library, account);
+    console.log("router", router.address);
 
-    if (!chainId || !library || !account) {
-      console.log('Missing chainId, library, or account:', { chainId, library, account })
-      return
-    }
-
-    const router = getRouterContract(chainId, library, account)
-    console.log('Router contract :', router.address)
-    const factoryAddress = await router.factory()
-    console.log('Factory contract address from router:', factoryAddress)
-
-    const { [Field.CURRENCY_A]: parsedAmountA, [Field.CURRENCY_B]: parsedAmountB } = parsedAmounts
-    console.log('Parsed amounts:', parsedAmountA?.toExact(), parsedAmountB?.toExact())
-
-    if (!parsedAmountA || !parsedAmountB || !currencyA || !currencyB) {
-      console.log('Missing parsed amounts or currencies:', { parsedAmountA, parsedAmountB, currencyA, currencyB })
-      return
-    }
+    const { [Field.CURRENCY_A]: parsedAmountA, [Field.CURRENCY_B]: parsedAmountB } = parsedAmounts;
+    if (!parsedAmountA || !parsedAmountB || !currencyA || !currencyB) return;
 
     const amountsMin = {
       [Field.CURRENCY_A]: calculateSlippageAmount(parsedAmountA, noLiquidity ? 0 : allowedSlippage)[0],
       [Field.CURRENCY_B]: calculateSlippageAmount(parsedAmountB, noLiquidity ? 0 : allowedSlippage)[0]
-    }
-    console.log('Calculated minimum amounts (slippage adjusted):', amountsMin)
+    };
 
-    const deadlineFromNow = Math.ceil(Date.now() / 1000) + deadline
-    console.log('Deadline timestamp:', deadlineFromNow)
+    const deadlineFromNow = Math.ceil(Date.now() / 1000) + deadline;
 
-    let estimate,
-      method: (...args: any) => Promise<TransactionResponse>,
-      args: Array<string | string[] | number>,
-      value: BigNumber | null = null
+    let method, args, value = null;
 
     if (currencyA === ETHER || currencyB === ETHER) {
-      const tokenBIsETH = currencyB === ETHER
-      estimate = router.estimateGas.addLiquidityETH
-      method = router.addLiquidityETH
+      const tokenBIsETH = currencyB === ETHER;
+      method = router.addLiquidityETH;
       args = [
-        wrappedCurrency(tokenBIsETH ? currencyA : currencyB, chainId)?.address ?? '', // token
-        (tokenBIsETH ? parsedAmountA : parsedAmountB).raw.toString(), // token desired
-        amountsMin[tokenBIsETH ? Field.CURRENCY_A : Field.CURRENCY_B].toString(), // token min
-        amountsMin[tokenBIsETH ? Field.CURRENCY_B : Field.CURRENCY_A].toString(), // eth min
+        wrappedCurrency(tokenBIsETH ? currencyA : currencyB, chainId)?.address ?? '',
+        (tokenBIsETH ? parsedAmountA : parsedAmountB).raw.toString(),
+        amountsMin[tokenBIsETH ? Field.CURRENCY_A : Field.CURRENCY_B].toString(),
+        amountsMin[tokenBIsETH ? Field.CURRENCY_B : Field.CURRENCY_A].toString(),
         account,
         deadlineFromNow
-      ]
-      value = BigNumber.from((tokenBIsETH ? parsedAmountB : parsedAmountA).raw.toString())
+      ];
+      value = BigNumber.from((tokenBIsETH ? parsedAmountB : parsedAmountA).raw.toString());
     } else {
-      estimate = router.estimateGas.addLiquidity
-      method = router.addLiquidity
+      method = router.addLiquidity;
       args = [
         wrappedCurrency(currencyA, chainId)?.address ?? '',
         wrappedCurrency(currencyB, chainId)?.address ?? '',
@@ -185,44 +163,43 @@ export default function AddLiquidity({
         amountsMin[Field.CURRENCY_B].toString(),
         account,
         deadlineFromNow
-      ]
-      value = null
+      ];
     }
 
-    // console.log('Calling estimateGas with args:', args, 'and value:', value)
-
-    setAttemptingTxn(true)
+    setAttemptingTxn(true);
     try {
-      // const estimatedGasLimit = await estimate(...args, value ? { value } : {})
-      const estimatedGasLimit=BigNumber.from('3000000')
-      console.log('Estimated gas limit:', estimatedGasLimit.toString())
-
       const response = await method(...args, {
         ...(value ? { value } : {}),
-        gasLimit: calculateGasMargin(estimatedGasLimit)
-      })
-      console.log('Transaction response:', response)
+        gasLimit: manualGasLimit
+      });
+      setAttemptingTxn(false);
 
       addTransaction(response, {
-        summary: `Add ${parsedAmounts[Field.CURRENCY_A]?.toSignificant(3)} ${currencies[Field.CURRENCY_A]?.symbol} and ${parsedAmounts[Field.CURRENCY_B]?.toSignificant(3)} ${currencies[Field.CURRENCY_B]?.symbol}`
-      })
+        summary:
+          'Add ' +
+          parsedAmounts[Field.CURRENCY_A]?.toSignificant(3) +
+          ' ' +
+          currencies[Field.CURRENCY_A]?.symbol +
+          ' and ' +
+          parsedAmounts[Field.CURRENCY_B]?.toSignificant(3) +
+          ' ' +
+          currencies[Field.CURRENCY_B]?.symbol
+      });
 
-      setTxHash(response.hash)
-      setAttemptingTxn(false)
+      setTxHash(response.hash);
 
       ReactGA.event({
         category: 'Liquidity',
         action: 'Add',
         label: [currencies[Field.CURRENCY_A]?.symbol, currencies[Field.CURRENCY_B]?.symbol].join('/')
-      })
+      });
     } catch (error) {
-      setAttemptingTxn(false)
-      console.error('Transaction error:', error.message)
-      // Handle user rejection separately, if needed
-
+      setAttemptingTxn(false);
+      if (error?.code !== 4001) {
+        console.error(error);
+      }
     }
   }
-
 
   const modalHeader = () => {
     return noLiquidity ? (
